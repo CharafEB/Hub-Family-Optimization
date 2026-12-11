@@ -1,8 +1,7 @@
 package dto
 
-
 type Family struct {
-	Seed    int
-	Members []int
+	Members []TQNode
+	Cost    float64
 	Hub     int
 }

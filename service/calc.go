@@ -2,7 +2,6 @@ package service
 
 import (
 	"fmt"
-	"log"
 	"math"
 
 	"github.com/algo-project/dto"
@@ -72,8 +71,7 @@ func TQMatrice(Instance dto.Instance) ([][]dto.TQNode, error) {
 func VeryFast(arr []dto.TQNode) []dto.TQNode {
 	// just a check cuz i can
 	if len(arr) <= 1 {
-		log.Fatal("check you arr size")
-		return []dto.TQNode{}
+		return arr
 	}
 
 	//vars
