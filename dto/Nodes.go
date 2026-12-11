@@ -17,9 +17,14 @@ type NodeGeneralData struct {
 	Alpha         float64 `json:"alpha"`
 }
 
+type TQNode struct {
+	ID      int
+	TQValue float64
+}
 type Instance struct {
 	NodeInfo []Nodes
 	NodeData NodeGeneralData
 	T        [][]float64
 	Q        [][]float64
+	TQ       [][]TQNode
 }

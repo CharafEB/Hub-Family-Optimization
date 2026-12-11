@@ -1,12 +1,16 @@
 package main
 
 import (
-	"fmt"
 	"log"
 
 	"github.com/algo-project/dto"
 	"github.com/algo-project/service"
 )
+
+func VeryFast(arr []int) error {
+	
+	return nil
+}
 
 func main() {
 	var Nodes []dto.Nodes
@@ -21,10 +25,18 @@ func main() {
 	T, err := service.Distance(Nodes)
 	if err != nil {
 		log.Fatal(err)
+	}
+	Q, err := service.Quantity(NodePath, NodesData)
+	if err != nil {
+		log.Fatal(err)
 
 	}
-	var Q [][]float64
-	Instance = dto.Instance{NodeInfo: Nodes, NodeData: NodesData, T: T, Q: Q}
 
-	fmt.Print(Instance.T[3][0])
+	Instance = dto.Instance{NodeInfo: Nodes, NodeData: NodesData, T: T, Q: Q}
+	TQ, err := service.TQMatrice(Instance)
+	if err != nil {
+		log.Fatal(err)
+	}
+	Instance = dto.Instance{NodeInfo: Nodes, NodeData: NodesData, T: T, Q: Q, TQ: TQ}
+
 }
