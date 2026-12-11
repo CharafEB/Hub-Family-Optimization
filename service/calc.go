@@ -2,8 +2,8 @@ package service
 
 import (
 	"fmt"
+	"log"
 	"math"
-	"slices"
 
 	"github.com/algo-project/dto"
 )
@@ -68,8 +68,38 @@ func TQMatrice(Instance dto.Instance) ([][]dto.TQNode, error) {
 	return tq, nil
 }
 
-// // Sorting
-func SortingNodes(TQ []map[int]float64) error {
-	
-	return nil
+// Sorting
+func VeryFast(arr []dto.TQNode) []dto.TQNode {
+	// just a check cuz i can
+	if len(arr) <= 1 {
+		log.Fatal("check you arr size")
+		return []dto.TQNode{}
+	}
+
+	//vars
+	index := len(arr) / 2
+	centerId := arr[index].ID
+	centerValue := arr[index].TQValue
+	tmpTQNode := dto.TQNode{ID: centerId, TQValue: centerValue}
+	tmparr := []dto.TQNode{tmpTQNode}
+	centerCounter := 0
+
+	for i := 0; i < len(arr); i++ {
+		if i == index {
+			continue
+		}
+		if arr[i].TQValue <= centerValue {
+			tmparr = append([]dto.TQNode{arr[i]}, tmparr...)
+			centerCounter++
+
+		} else {
+			tmparr = append(tmparr, arr[i])
+		}
+	}
+
+	top := VeryFast(tmparr[:centerCounter])
+	buttom := VeryFast(tmparr[centerCounter+1:])
+
+	return append(append(top, tmpTQNode), buttom...)
+
 }

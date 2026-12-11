@@ -1,20 +1,25 @@
 package service
 
-import "github.com/algo-project/dto"
+import (
+	"fmt"
+
+	"github.com/algo-project/dto"
+)
+
+// type Family struct {
+// 	Seed    int
+// 	Members []int
+// 	Hub     int
+// }
 
 // seting up the starter famliys
-func StartFamily(Instance dto.Instance) error {
-	n := len(Instance.Q)
-	TQ := make([][]float64, n)
-	for i := range TQ {
-		TQ[i] = make([]float64, n)
+func StartFamily(Instance dto.Instance) (error, []dto.Family) {
+	if len(Instance.TQ) > Instance.NodeData.NumberOfNodes {
+		return fmt.Errorf("there is a problem in the size of the inputes"), []dto.Family{}
+	}
+	for index, TQNodeArr := range Instance.TQ {
+		
 	}
 
-	for i := 0; i < n; i++ {
-		for j := 0; j < n; j++ {
-			TQ[i][j] = Instance.T[i][j] * (Instance.Q[i][j] + Instance.Q[j][i])
-		}
-
-	}
-	return nil
+	return nil, []dto.Family{}
 }

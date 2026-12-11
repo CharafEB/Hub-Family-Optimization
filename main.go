@@ -7,11 +7,6 @@ import (
 	"github.com/algo-project/service"
 )
 
-func VeryFast(arr []int) error {
-	
-	return nil
-}
-
 func main() {
 	var Nodes []dto.Nodes
 	var NodesData dto.NodeGeneralData
@@ -37,6 +32,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+
 	Instance = dto.Instance{NodeInfo: Nodes, NodeData: NodesData, T: T, Q: Q, TQ: TQ}
 
 }
