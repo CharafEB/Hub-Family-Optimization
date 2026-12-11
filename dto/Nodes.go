@@ -17,8 +17,9 @@ type NodeGeneralData struct {
 	Alpha         float64 `json:"alpha"`
 }
 
-type GraphInstance struct {
-	Meta  NodeGeneralData
-	Nodes []Nodes
-	Paths []NodePath
+type Instance struct {
+	NodeInfo []Nodes
+	NodeData NodeGeneralData
+	T        [][]float64
+	Q        [][]float64
 }
