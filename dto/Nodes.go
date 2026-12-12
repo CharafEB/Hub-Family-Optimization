@@ -1,9 +1,13 @@
 package dto
 
+type Position struct {
+	X float64 `json:"x"`
+	Y float64 `json:"y"`
+}
+
 type Nodes struct {
-	ID int     `json:"id"`
-	X  float64 `json:"x"`
-	Y  float64 `json:"y"`
+	ID int `json:"id"`
+	Position
 }
 
 type NodePath struct {

@@ -56,7 +56,7 @@ func StartFamily(Instance dto.Instance, checker *map[int]bool) ([]dto.Family, er
 			Hub:     seed.ID,
 		}
 		(*checker)[seed.ID] = true
-
+		
 		for len(fam.Members) < 5 {
 			bestJ := -1
 			bestCost := math.Inf(1)

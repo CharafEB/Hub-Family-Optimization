@@ -46,11 +46,15 @@ func main() {
 		log.Fatal(err)
 	}
 
-	for index, val := range Family {
-		fmt.Print(index)
-		fmt.Print("\n")
-
-		fmt.Print(val.Members)
-		fmt.Print("\n")
+	hubs, err := service.PickHubs(Family, Nodes)
+	if err != nil {
+		log.Fatal(err)
 	}
+
+	for i := 0; i < len(Family); i++ {
+		Family[i].Hub = hubs[i].Node.ID
+	}
+
+	fmt.Print(service.ComputeTotalCost(Instance, NodesData, Family))
+
 }

@@ -70,7 +70,7 @@ func ReadLinesFromFile(path string, Node *[]dto.Nodes, NodesData *dto.NodeGenera
 
 			}
 			//passing the data to the tmp arr so we can pas it the reall add
-			Nodestmp = append(Nodestmp, dto.Nodes{ID: id, X: x, Y: y})
+			Nodestmp = append(Nodestmp, dto.Nodes{ID: id, Position: dto.Position{X: x, Y: y}})
 
 		case "NodeGeneralData":
 
