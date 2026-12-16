@@ -53,22 +53,28 @@ func main() {
 		log.Fatal(err)
 	}
 
+	fmt.Print("OLDE FAM")
+	fmt.Print("\n")
 	for i := 0; i < len(Family); i++ {
 		Family[i].Hub = hubs[i].Node.ID
-		//fmt.Print(Family[i])
-		//fmt.Print("\n")
+		fmt.Print(Family[i])
+		fmt.Print("\n")
 
 	}
 
-	//fmt.Print(service.ComputeTotalCost(Instance, NodesData, Family))
-	GainList, err := service.Impact(Family, Instance)
+	fmt.Print(service.ComputeTotalCost(Instance, NodesData, Family))
+	NewFamily, err := service.Impact(Family, Instance, Nodes)
 
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	for _, gain := range GainList {
-		fmt.Print(gain)
+	fmt.Print("NEW FAM")
+	fmt.Print("\n")
+	for _, newFam := range NewFamily {
+		fmt.Print(newFam)
 		fmt.Print("\n")
 	}
+	fmt.Print(service.ComputeTotalCost(Instance, NodesData, NewFamily))
+
 }

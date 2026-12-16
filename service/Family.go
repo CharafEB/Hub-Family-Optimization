@@ -49,6 +49,11 @@ func StartFamily(Instance dto.Instance, checker *map[int]bool) ([]dto.Family, er
 		seeds = append(seeds, chunk[len(chunk)/2])
 	}
 
+	// reserve every seed first so an earlier family can't steal a later seed
+	for _, seed := range seeds {
+		(*checker)[seed.ID] = true
+	}
+
 	families := make([]dto.Family, 0, len(seeds))
 	for _, seed := range seeds {
 		fam := dto.Family{
@@ -56,8 +61,7 @@ func StartFamily(Instance dto.Instance, checker *map[int]bool) ([]dto.Family, er
 			Members: []dto.TQNode{{ID: seed.ID}},
 			Hub:     seed.ID,
 		}
-		(*checker)[seed.ID] = true
-		
+
 		for len(fam.Members) < 5 {
 			bestJ := -1
 			bestCost := math.Inf(1)
