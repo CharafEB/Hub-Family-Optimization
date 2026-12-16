@@ -34,7 +34,7 @@ func ReadLinesFromFile(path string, Node *[]dto.Nodes, NodesData *dto.NodeGenera
 			continue
 		}
 
-		if words[0] == "/numberOfNodes" {
+		if words[0] == "numberOfNodes" {
 			mode = "NodeGeneralData"
 		}
 

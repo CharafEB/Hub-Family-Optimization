@@ -52,7 +52,8 @@ func StartFamily(Instance dto.Instance, checker *map[int]bool) ([]dto.Family, er
 	families := make([]dto.Family, 0, len(seeds))
 	for _, seed := range seeds {
 		fam := dto.Family{
-			Members: []dto.TQNode{seed},
+			// seed.TQValue is its global row total (used for sorting), not a family cost
+			Members: []dto.TQNode{{ID: seed.ID}},
 			Hub:     seed.ID,
 		}
 		(*checker)[seed.ID] = true

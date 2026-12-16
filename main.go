@@ -9,12 +9,14 @@ import (
 )
 
 func main() {
+	// Vars
 	var Nodes []dto.Nodes
 	var NodesData dto.NodeGeneralData
 	var NodePath []dto.NodePath
 	var Instance dto.Instance
 	checker := make(map[int]bool)
 
+	//read the data
 	if err := service.ReadLinesFromFile("ACC_25_Instance.txt", &Nodes, &NodesData, &NodePath); err != nil {
 		log.Fatal(err)
 	}
@@ -53,8 +55,20 @@ func main() {
 
 	for i := 0; i < len(Family); i++ {
 		Family[i].Hub = hubs[i].Node.ID
+		//fmt.Print(Family[i])
+		//fmt.Print("\n")
+
 	}
 
-	fmt.Print(service.ComputeTotalCost(Instance, NodesData, Family))
+	//fmt.Print(service.ComputeTotalCost(Instance, NodesData, Family))
+	GainList, err := service.Impact(Family, Instance)
 
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	for _, gain := range GainList {
+		fmt.Print(gain)
+		fmt.Print("\n")
+	}
 }
