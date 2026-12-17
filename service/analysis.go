@@ -1,7 +1,7 @@
 package service
 
 import (
-	"log"
+	"fmt"
 	"math"
 
 	"github.com/algo-project/dto"
@@ -90,7 +90,7 @@ func swap(Family []dto.Family, CurrentFamily int, BestFamily int, Instance dto.I
 
 	return Family
 }
-func analysisBored(Family []dto.Family, Instance dto.Instance) ([]dto.Gain, error) {
+func AnalysisBored(Family []dto.Family, Instance dto.Instance) ([]dto.Gain, error) {
 	GainList := []dto.Gain{}
 
 	for famIndex, fam := range Family {
@@ -144,7 +144,7 @@ func Impact(Family []dto.Family, Instance dto.Instance, Nodes []dto.Nodes) ([]dt
 
 	for {
 		var err error
-		GainList, err = analysisBored(WorkingFamily, Instance)
+		GainList, err = AnalysisBored(WorkingFamily, Instance)
 		if err != nil {
 			return WorkingFamily, err
 		}
@@ -179,7 +179,8 @@ func Impact(Family []dto.Family, Instance dto.Instance, Nodes []dto.Nodes) ([]dt
 
 		hubs, err := PickHubs(WorkingFamily, Nodes)
 		if err != nil {
-			log.Fatal(err)
+			return []dto.Family{}, fmt.Errorf("(ERROR UwU) %v:", err)
+
 		}
 		for i := 0; i < len(WorkingFamily); i++ {
 			WorkingFamily[i].Hub = hubs[i].Node.ID

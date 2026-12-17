@@ -25,6 +25,7 @@ type TQNode struct {
 	ID      int
 	TQValue float64
 }
+
 type Instance struct {
 	NodeInfo []Nodes
 	NodeData NodeGeneralData

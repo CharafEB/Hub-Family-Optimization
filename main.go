@@ -17,7 +17,7 @@ func main() {
 	checker := make(map[int]bool)
 
 	//read the data
-	if err := service.ReadLinesFromFile("ACC_25_Instance.txt", &Nodes, &NodesData, &NodePath); err != nil {
+	if err := service.ReadLinesFromFile("ACC_100_Instance.txt", &Nodes, &NodesData, &NodePath); err != nil {
 		log.Fatal(err)
 	}
 
@@ -48,33 +48,39 @@ func main() {
 		log.Fatal(err)
 	}
 
+	// ======
+	Family, cost, err := service.Custemlcoalsearch(Instance, Nodes, 10000)
+	fmt.Print(Family)
+	fmt.Print("\n")
+	fmt.Print(cost)
+	fmt.Print("\n")
+
+	if err != nil {
+		log.Fatal(err)
+	}
+	// ======
+
 	hubs, err := service.PickHubs(Family, Nodes)
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	fmt.Print("OLDE FAM")
-	fmt.Print("\n")
 	for i := 0; i < len(Family); i++ {
 		Family[i].Hub = hubs[i].Node.ID
-		fmt.Print(Family[i])
-		fmt.Print("\n")
-
+		// fmt.Print(Family[i])
+		// fmt.Print("\n")
 	}
 
-	fmt.Print(service.ComputeTotalCost(Instance, NodesData, Family))
-	NewFamily, err := service.Impact(Family, Instance, Nodes)
+	// gain, _ := service.AnalysisBored(Family, Instance)
+	// for _, g := range gain {
+	// 	fmt.Print(g)
+	// 	fmt.Print("\n")
+	// }
+	// fmt.Print(service.ComputeTotalCost(Instance, NodesData, Family))
+	//	NewFamily, err := service.Impact(Family, Instance, Nodes)
 
 	if err != nil {
 		log.Fatal(err)
 	}
-
-	fmt.Print("NEW FAM")
-	fmt.Print("\n")
-	for _, newFam := range NewFamily {
-		fmt.Print(newFam)
-		fmt.Print("\n")
-	}
-	fmt.Print(service.ComputeTotalCost(Instance, NodesData, NewFamily))
 
 }
