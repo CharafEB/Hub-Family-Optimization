@@ -3,6 +3,7 @@ package service
 import (
 	"fmt"
 	"math"
+	"math/rand"
 
 	"github.com/algo-project/dto"
 )
@@ -29,14 +30,23 @@ func StartFamily(Instance dto.Instance, checker *map[int]bool) ([]dto.Family, er
 	}
 
 	sorted := VeryFast(totalTQ)
+	max := 10
+	min := 3
+	randomNUmber := rand.Intn(min-max+1) + min
+	chunkSize := 0
 
-	chunkSize := n / 5
+	chunkSize = randomNUmber
+	fmt.Print(randomNUmber)
+	fmt.Print("\n")
 	if chunkSize == 0 {
 		return nil, fmt.Errorf("(ERRRROR StartFamily)", n)
 	}
-	
-	seeds := make([]dto.TQNode, 0, 5)
-	for k := 0; k < 5; k++ {
+
+	seeds := make([]dto.TQNode, 0, randomNUmber)
+	for k := 0; k < len(sorted); k++ {
+		if k >= len(sorted){
+			size := 
+		}
 		start := k * chunkSize
 		end := start + chunkSize
 		if end > n {
@@ -61,8 +71,11 @@ func StartFamily(Instance dto.Instance, checker *map[int]bool) ([]dto.Family, er
 			Members: []dto.TQNode{{ID: seed.ID}},
 			Hub:     seed.ID,
 		}
+		// max := 10
+		// min := 3
+		// randomNUmber := rand.Intn(max - min + 1)
 
-		for len(fam.Members) < 5 {
+		for len(fam.Members) <= 3 && len(fam.Members) >= 10 {
 			bestJ := -1
 			bestCost := math.Inf(1)
 

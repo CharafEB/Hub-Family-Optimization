@@ -48,16 +48,23 @@ func main() {
 		log.Fatal(err)
 	}
 
-	// ======
-	Family, cost, err := service.Custemlcoalsearch(Instance, Nodes, 10000)
-	fmt.Print(Family)
-	fmt.Print("\n")
-	fmt.Print(cost)
-	fmt.Print("\n")
-
-	if err != nil {
-		log.Fatal(err)
+	for _, fam := range Family {
+		if len(fam.Members) < 3 {
+			fmt.Print(fam)
+			log.Fatal("lesst then 3")
+		}
 	}
+
+	// ======
+	// Family, cost, err := service.Custemlcoalsearch(Instance, Nodes, 10000)
+	// fmt.Print(Family)
+	// fmt.Print("\n")
+	// fmt.Print(cost)
+	// fmt.Print("\n")
+
+	// if err != nil {
+	// 	log.Fatal(err)
+	// }
 	// ======
 
 	hubs, err := service.PickHubs(Family, Nodes)
@@ -67,8 +74,8 @@ func main() {
 
 	for i := 0; i < len(Family); i++ {
 		Family[i].Hub = hubs[i].Node.ID
-		// fmt.Print(Family[i])
-		// fmt.Print("\n")
+		fmt.Print(Family[i])
+		fmt.Print("\n")
 	}
 
 	// gain, _ := service.AnalysisBored(Family, Instance)

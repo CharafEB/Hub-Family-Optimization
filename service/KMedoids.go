@@ -21,22 +21,20 @@ func KMedoidsConvertore(ChosenFamily dto.Family, SpaceNodes []dto.Nodes) ([]dto.
 	return ChosenFamilyNodes, nil
 }
 
-// manhattanDistance calculates the L1 distance between two points.
+// manhattanDistance
 func manhattanDistance(a, b dto.Position) float64 {
 	return math.Abs(a.X-b.X) + math.Abs(a.Y-b.Y)
 }
 
-// KMedoids groups data points into k clusters and returns the medoid indices and cluster assignments.
+// KMedoids
 func KMedoids(data []dto.Nodes, k int, maxIter int) ([]int, []int) {
 	n := len(data)
-	// 1. Pick k unique random indices as initial medoids
 	medoids := rand.Perm(n)[:k]
 	assignments := make([]int, n)
 
 	for iter := 0; iter < maxIter; iter++ {
 		changed := false
 
-		// 2. Assign each point to the nearest medoid
 		for i, point := range data {
 			bestCluster := 0
 			minDist := math.MaxFloat64
@@ -57,7 +55,6 @@ func KMedoids(data []dto.Nodes, k int, maxIter int) ([]int, []int) {
 			break
 		}
 
-		// 3. Update each medoid to the point in its cluster that minimizes total distance
 		for c := 0; c < k; c++ {
 			var clusterIndices []int
 			for i, cluster := range assignments {

@@ -62,7 +62,12 @@ func Custemlcoalsearch(Instance dto.Instance, Nodes []dto.Nodes, scales ...int) 
 				Members: []dto.TQNode{{ID: seed.ID}},
 				Hub:     seed.ID,
 			}
-			for len(fam.Members) < 5 {
+
+			max := 10
+			min := 3
+			randomNUmber := rand.Intn(max - min + 1)
+
+			for len(fam.Members) < randomNUmber {
 				bestJ := -1
 				bestJCost := math.Inf(1)
 				for j := 0; j < n; j++ {
